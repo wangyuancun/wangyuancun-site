@@ -5,6 +5,7 @@ import { WECHAT, OG_IMAGE, SITE_URL, SITE_TITLE } from '../../consts';
 import { getPublishedPosts } from '../../lib/blog';
 import { getSeriesPosts, seriesMeta } from '../../lib/series';
 import { fmtDateZh, fmtISODate, readingTime } from '../../lib/format';
+import WechatFollowModal from '../../components/WechatFollowModal.astro';
 
 export async function getStaticPaths() {
   // 只给已到发布时间的文章生成页面，没到点的直接 404
@@ -169,6 +170,8 @@ const schema = {
       )
     }
   </nav>
+
+  <WechatFollowModal />
 
   <script is:inline>
     (function () {

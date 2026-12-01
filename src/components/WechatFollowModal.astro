@@ -1,0 +1,433 @@
+---
+import { AVATAR, WECHAT } from '../consts';
+
+interface Props {
+  /** 正文容器选择器；默认 .prose，只在文章详情页使用 */
+  articleSelector?: string;
+}
+
+const { articleSelector = '.prose' } = Astro.props;
+const qrSrc = '/images/wechat-qr.jpg';
+---
+
+<!--
+  公众号引导弹窗（B 卡片版）
+  二维码当前为 258×258，按 150px 显示；以后换 43×14=602×602 的大图时，
+  只需替换 public/images/wechat-qr.jpg，展示尺寸由下面的 CSS 固定，不用改组件。
+-->
+<div class="wx-follow" id="wx-follow" hidden data-article-selector={articleSelector}>
+  <div class="wx-scrim" data-wx-close></div>
+
+  <div
+    class="wx-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wx-follow-title"
+    tabindex="-1"
+  >
+    <button class="wx-close" type="button" data-wx-close aria-label="关闭">×</button>
+
+    <div class="wx-avatar">
+      <img src={AVATAR} alt="橘理人头像：简笔橘猫" width="64" height="64" />
+    </div>
+    <div class="wx-kicker">公众号 · {WECHAT}</div>
+    <h3 id="wx-follow-title">在公众号，把话说完</h3>
+    <p class="wx-desc">
+      技术怎么落地，人怎么撑住。<br />长文首发在「{WECHAT}」，这里是门厅。
+    </p>
+
+    <div class="wx-qr">
+      <img
+        src={qrSrc}
+        alt={`公众号「${WECHAT}」二维码`}
+        width="150"
+        height="150"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <button class="btn primary wx-copy" type="button" data-wx-copy={WECHAT}>
+      复制公众号名
+    </button>
+    <p class="wx-fine">微信扫一扫 · 七天内不再提醒</p>
+  </div>
+</div>
+
+<style>
+  .wx-follow {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(20px, env(safe-area-inset-top)) 20px
+      max(20px, env(safe-area-inset-bottom));
+  }
+  .wx-follow[hidden] {
+    display: none;
+  }
+
+  .wx-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(16, 18, 21, 0.54);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .wx-modal {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(380px, 100%);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 28px 26px calc(22px + env(safe-area-inset-bottom));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--elev);
+    text-align: center;
+    outline: none;
+    box-shadow:
+      0 24px 60px -18px rgba(17, 19, 22, 0.28),
+      0 2px 10px rgba(17, 19, 22, 0.06);
+    animation: wx-rise 0.22s ease both;
+  }
+  html[data-theme='dark'] .wx-modal {
+    box-shadow:
+      0 28px 70px -18px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(255, 255, 255, 0.03);
+  }
+
+  @keyframes wx-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.99);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wx-modal {
+      animation: none;
+    }
+  }
+
+  .wx-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: none;
+    color: var(--fg-faint);
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease;
+  }
+  .wx-close:hover {
+    background: var(--tile);
+    border-color: var(--line);
+    color: var(--fg);
+  }
+
+  .wx-avatar {
+    width: 64px;
+    height: 64px;
+    flex: none;
+    margin-bottom: 12px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--elev);
+  }
+  .wx-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .wx-kicker {
+    margin-bottom: 7px;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .wx-modal h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.35;
+    letter-spacing: 0.2px;
+  }
+  .wx-desc {
+    max-width: 26em;
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--fg-muted);
+  }
+
+  .wx-qr {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 16px;
+  }
+  .wx-qr img {
+    display: block;
+    box-sizing: content-box;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+
+  .wx-copy {
+    width: 100%;
+    padding: 9px 18px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .wx-fine {
+    max-width: 28em;
+    margin: 12px 0 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--fg-faint);
+  }
+
+  :global(html.wx-open),
+  :global(body.wx-open) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 560px) {
+    .wx-follow {
+      padding: max(12px, env(safe-area-inset-top)) 16px
+        max(12px, env(safe-area-inset-bottom));
+    }
+    .wx-modal {
+      max-height: calc(
+        100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px
+      );
+      padding: 24px 20px 18px;
+    }
+    .wx-qr img {
+      width: 150px;
+      height: 150px;
+    }
+  }
+
+  @media (max-height: 600px) {
+    .wx-follow {
+      align-items: flex-start;
+      padding-top: max(16px, env(safe-area-inset-top));
+    }
+    .wx-modal {
+      max-height: calc(
+        100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px
+      );
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('wx-follow');
+    if (!root || root.dataset.wxInit === '1') return;
+    root.dataset.wxInit = '1';
+
+    var KEY = 'wyc:wx-follow:last-shown:v1';
+    var WEEK = 7 * 24 * 60 * 60 * 1000;
+    var DELAY = 45 * 1000;
+    var articleSelector = root.getAttribute('data-article-selector') || '.prose';
+    var article = document.querySelector(articleSelector);
+    if (!article) return;
+
+    var modal = root.querySelector('.wx-modal');
+    var copyBtn = root.querySelector('[data-wx-copy]');
+    var closeEls = root.querySelectorAll('[data-wx-close]');
+
+    var shown = false;
+    var timer = null;
+    var deadline = 0;
+    var pausedLeft = DELAY;
+    var returnFocus = null;
+
+    function readLast() {
+      try {
+        return Number(localStorage.getItem(KEY) || 0);
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function markShown() {
+      try {
+        localStorage.setItem(KEY, String(Date.now()));
+      } catch (e) {}
+    }
+
+    function isRecent() {
+      var last = readLast();
+      return last > 0 && Date.now() - last < WEEK;
+    }
+
+    function articleProgress() {
+      var rect = article.getBoundingClientRect();
+      var top = rect.top + window.scrollY;
+      var total = rect.height - window.innerHeight;
+      if (total <= 0) return 0;
+      return Math.min(1, Math.max(0, (window.scrollY - top) / total));
+    }
+
+    function openModal() {
+      if (shown || isRecent()) return;
+      returnFocus = document.activeElement;
+      shown = true;
+      markShown();
+      clearTimeout(timer);
+      root.hidden = false;
+      document.documentElement.classList.add('wx-open');
+      document.body.classList.add('wx-open');
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (modal) modal.focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+      if (root.hidden) return;
+      root.hidden = true;
+      document.documentElement.classList.remove('wx-open');
+      document.body.classList.remove('wx-open');
+      if (
+        returnFocus &&
+        returnFocus !== document.body &&
+        document.contains(returnFocus) &&
+        typeof returnFocus.focus === 'function'
+      ) {
+        returnFocus.focus({ preventScroll: true });
+      } else {
+        if (!article.hasAttribute('tabindex')) article.setAttribute('tabindex', '-1');
+        article.focus({ preventScroll: true });
+      }
+    }
+
+    function onScroll() {
+      if (shown || document.visibilityState === 'hidden') return;
+      if (articleProgress() >= 0.7) openModal();
+    }
+
+    function onVisibilityChange() {
+      if (shown) return;
+      if (document.visibilityState === 'hidden') {
+        clearTimeout(timer);
+        pausedLeft = Math.max(0, deadline - Date.now());
+      } else {
+        deadline = Date.now() + pausedLeft;
+        armTimer();
+      }
+    }
+
+    function armTimer() {
+      clearTimeout(timer);
+      if (shown) return;
+      timer = setTimeout(function () {
+        if (!shown && document.visibilityState !== 'hidden') openModal();
+      }, Math.max(0, deadline - Date.now()));
+    }
+
+    function copyName() {
+      if (!copyBtn) return;
+      var name = copyBtn.getAttribute('data-wx-copy') || '';
+      var old = copyBtn.textContent;
+      var done = function () {
+        copyBtn.textContent = '已复制：' + name;
+        setTimeout(function () {
+          copyBtn.textContent = old;
+        }, 1800);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = name;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(name).then(done, fallback);
+        return;
+      }
+      fallback();
+    }
+
+    closeEls.forEach(function (el) {
+      el.addEventListener('click', closeModal);
+    });
+    if (copyBtn) copyBtn.addEventListener('click', copyName);
+
+    document.addEventListener('keydown', function (e) {
+      if (root.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key !== 'Tab' || !modal) return;
+      var focusables = modal.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (
+        e.shiftKey &&
+        (document.activeElement === first || document.activeElement === modal)
+      ) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    // 7 天内已经展示过：不挂监听、不启动计时
+    if (isRecent()) return;
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    deadline = Date.now() + DELAY;
+    pausedLeft = DELAY;
+    if (document.visibilityState === 'visible') armTimer();
+  })();
+</script>
