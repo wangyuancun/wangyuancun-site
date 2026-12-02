@@ -359,6 +359,11 @@ const qrSrc = '/images/wechat-qr.jpg';
 
     function copyName() {
       if (!copyBtn) return;
+      try {
+        if (window.umami && typeof window.umami.track === 'function') {
+          window.umami.track('copy-wechat-name');
+        }
+      } catch (e) {}
       var name = copyBtn.getAttribute('data-wx-copy') || '';
       var old = copyBtn.textContent;
       var done = function () {
