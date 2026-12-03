@@ -21,7 +21,7 @@ const schema = {
 
 <BaseLayout
   title="关于"
-  description={`${SITE_TITLE}，一线工程师。写源码拆解、问题复盘和工程习惯，偶尔写独立开发与生活。`}
+  description={`${SITE_TITLE}，一线工程师。写源码拆解、问题复盘和工程习惯，也做些自己用得上、顺手开源的小工具。`}
   active="about"
   narrow
   schema={schema}
@@ -39,14 +39,36 @@ const schema = {
 
   <h2>这个站在写什么</h2>
   <p>
-    技术为主，大致三类：把某个库从入口读到核心（源码拆解），把线上出过的问题写清来龙去脉（问题复盘），以及能立刻用上的做法（工程习惯）。偶尔也写独立开发和日常。
+    文章大致三类。一类是把一个库从入口读到核心，先顺着代码看它怎么组织起来，再谈结论。最近读得最多的是 AgentScope：从 Spring Boot 怎么把 Agent 装配起来，到状态存在哪，再到 ReAct 循环怎么转。
   </p>
   <p>
-    目前写得最多的是 AgentScope：从 Spring Boot 怎么把 Agent 装配起来，到状态存在哪，再到 ReAct 循环怎么转。<a href="/blog/series/agentscope/">AgentScope 拆解系列 →</a>
+    一类是复盘线上出过的问题，现象、排查路径、最后怎么修，尽量写全，让下次遇到的人少绕一圈。一类是能立刻用上的做法和工具，篇幅短，讲究可执行。偶尔也写点别的。
   </p>
   <p>
-    写法上尽量做到一件事：先给结论，再给依据。不写「某某很重要」这种没有下文的话；能给出数字、代码或复现步骤的，就给出。
+    写法上尽量做到一件事：先给结论，再给依据。能给出数字、代码或复现步骤的，就给出。<a href="/blog/series/agentscope/">AgentScope 拆解系列 →</a>
   </p>
+
+  <h2>顺手做的东西</h2>
+  <p>
+    除了写，也做点东西：有上架的应用，也有几份可以直接拿来用的工具和模板。
+  </p>
+  <ul class="works">
+    <li>
+      <a href="/products/moyu-clock/">橘猫发呆日记</a>
+      <span>HarmonyOS 应用，一只橘猫陪你看今天还要熬多久</span>
+    </li>
+    <li>
+      <a href="/products/lairi-xinxia/">来日信匣</a>
+      <span>HarmonyOS 应用，写给未来自己的信，到点自动送回</span>
+    </li>
+    <li>
+      <a href="/products/wechat-draft-porter/">公众号草稿搬运工</a>
+      <span>把 Markdown 文章连同图片一起送进公众号草稿箱</span>
+    </li>
+    <li>
+      <a href="/products/">全部作品 →</a>
+    </li>
+  </ul>
 
   <h2>联系</h2>
   <ul class="contact">
@@ -82,5 +104,32 @@ const schema = {
   }
   .contact .plain {
     color: var(--fg);
+  }
+  .works {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    font-size: 15px;
+  }
+  .works li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .works li:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .works a {
+    display: block;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .works a:hover {
+    text-decoration: underline;
+  }
+  .works span {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--fg-faint);
   }
 </style>
