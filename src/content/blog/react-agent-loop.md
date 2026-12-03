@@ -3,7 +3,7 @@ title: "Agent 是怎么一圈一圈转起来的：一次工具调用的完整旅
 date: 2026-12-02T20:00:00+08:00
 summary: "一句「查订单再查物流」，框架里其实转了好几圈。顺着 AgentScope-Java 的 ReActAgent，看循环骨架、流式碎片的聚合，以及工具结果怎么被送回上下文。"
 tags: ["Agent", "AgentScope", "ReAct", "源码"]
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/DF_MWcIxElxTY5jq5Ti-fg"
 cover: /images/blog/react-agent-loop/cover.png
 titleEn: "How an Agent Loops: The Full Journey of One Tool Call"
 summaryEn: "One request to check an order and its shipment makes the framework iterate several times. Following AgentScope-Java's ReActAgent: the loop skeleton, how streaming fragments become one tool call, and how results get written back into context."
