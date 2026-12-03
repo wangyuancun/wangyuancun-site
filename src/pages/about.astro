@@ -5,7 +5,6 @@ import {
   SITE_URL,
   TAGLINE_ZH,
   TAGLINE_EN,
-  NOW_ZH,
   GITHUB,
   EMAIL,
   WECHAT,
@@ -22,7 +21,7 @@ const schema = {
 
 <BaseLayout
   title="关于"
-  description={`${SITE_TITLE}，一线工程师。写作方向、现在在做什么、怎么联系。`}
+  description={`${SITE_TITLE}，一线工程师。写源码拆解、问题复盘和工程习惯，偶尔写独立开发与生活。`}
   active="about"
   narrow
   schema={schema}
@@ -38,19 +37,15 @@ const schema = {
     </div>
   </div>
 
-  <h2>这里写什么</h2>
+  <h2>这个站在写什么</h2>
   <p>
-    技术为主：线上问题复盘（踩坑现场）、源码拆解（一个库读懂）、能立刻用上的工程习惯（10
-    分钟工程习惯）、开源协作记录（开源观察）。生活为辅：工作与生活的交叉（橘猫与工位）。
+    技术为主，大致三类：把某个库从入口读到核心（源码拆解），把线上出过的问题写清来龙去脉（问题复盘），以及能立刻用上的做法（工程习惯）。偶尔也写独立开发和日常。
+  </p>
+  <p>
+    目前写得最多的是 AgentScope：从 Spring Boot 怎么把 Agent 装配起来，到状态存在哪，再到 ReAct 循环怎么转。<a href="/blog/series/agentscope/">AgentScope 拆解系列 →</a>
   </p>
   <p>
     写法上尽量做到一件事：先给结论，再给依据。不写「某某很重要」这种没有下文的话；能给出数字、代码或复现步骤的，就给出。
-  </p>
-
-  <h2>现在</h2>
-  <p>{NOW_ZH}。</p>
-  <p>
-    十年一线开发，目前在把「AI 会怎么改变工程师这个岗位」这件事，从当事人视角写下来——既是记录，也是给自己找下一步。
   </p>
 
   <h2>联系</h2>
