@@ -4,8 +4,11 @@
  * 维护方式：只改这个数组，页面和组件里不写死任何一条公告。
  * - 同一时间只显示一条：按数组顺序取第一条处于展示期内的。
  * - end 必填；没有特殊理由就用 defaultEnd(start)，默认展示 14 天。
+ * - 带 series 的条目会自动跟随该系列最新一篇，note 与 end 都会被改写。
  * - start / end 都是 YYYY-MM-DD；start 当天上线，end 当天结束后下线。
  */
+
+import { getSeriesPosts } from '../lib/series';
 
 export type AnnouncementType = 'series' | 'product' | 'notice';
 
@@ -19,6 +22,11 @@ export interface Announcement {
   end: string;
   /** 标题后面的一句话补充，可省略 */
   note?: string;
+  /**
+   * 属于某个系列时填系列标识（如 agentscope）。
+   * 填了以后首页会把 note 自动换成该系列最新一篇，避免公告一直停在第一篇。
+   */
+  series?: string;
   /** 左侧小标文案；不填时按 type 取默认值 */
   label?: string;
 }
@@ -55,21 +63,39 @@ export function announcementKey(a: Announcement): string {
   return `announce:dismissed:${a.start}:${a.type}:${a.href}`;
 }
 
-/**
- * 当前要展示的公告。
- * 构建时就过滤掉已过期 / 未开始的条目；多条同时有效时按配置顺序取第一条。
- */
 export const announcements: Announcement[] = [
   {
     type: 'series',
     title: 'AgentScope 拆解',
     href: '/blog/series/agentscope/',
+    series: 'agentscope',
     start: '2026-11-23',
     end: defaultEnd('2026-11-23'),
-    note: '第 1 篇《Spring Boot 是怎么把 Agent「装」起来的？》已发布',
   },
 ];
 
-export function getActiveAnnouncement(today = toISODate(new Date())): Announcement | undefined {
-  return announcements.find((a) => a.start <= today && today <= a.end);
+/**
+ * 当前要展示的公告。
+ * 构建时就过滤掉已过期 / 未开始的条目；多条同时有效时按配置顺序取第一条。
+ * 带 series 的条目会按该系列最新一篇改写 note，并把展示截止日顺延到该篇发布后 14 天，
+ * 这样连载更新时不用手动改公告。
+ */
+export async function getActiveAnnouncement(
+  today = toISODate(new Date()),
+): Promise<Announcement | undefined> {
+  const resolved = await Promise.all(
+    announcements.map(async (a) => {
+      if (!a.series) return a;
+      const posts = await getSeriesPosts(a.series);
+      const latest = posts.at(-1);
+      if (!latest) return a;
+      const order = latest.data.seriesOrder ?? posts.length;
+      return {
+        ...a,
+        note: `第 ${order} 篇《${latest.data.title}》已发布`,
+        end: defaultEnd(toISODate(latest.data.date)),
+      };
+    }),
+  );
+  return resolved.find((a) => a.start <= today && today <= a.end);
 }

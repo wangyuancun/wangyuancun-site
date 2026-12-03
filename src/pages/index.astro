@@ -21,7 +21,7 @@ import {
 const posts = await getFeaturedPosts(3);
 const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 const top = products.slice(0, 3);
-const announcement = getActiveAnnouncement();
+const announcement = await getActiveAnnouncement();
 
 const schema = {
   '@context': 'https://schema.org',
