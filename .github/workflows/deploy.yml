@@ -3,6 +3,11 @@ name: Deploy Astro site to GitHub Pages
 on:
   push:
     branches: [main]
+  # 定时重建：文章是否发布由 frontmatter 的 date 决定（src/lib/blog.ts），
+  # 日期在未来时构建会直接过滤掉，只能等下一次构建才出现。
+  # 每小时重建一次，预约文章到点后最迟一小时内自动上线。
+  schedule:
+    - cron: '7 * * * *'
   workflow_dispatch:
 
 permissions:
