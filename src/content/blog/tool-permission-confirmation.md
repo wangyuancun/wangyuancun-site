@@ -3,7 +3,7 @@ title: "一次工具调用的安检：权限确认为什么不能只弹个窗"
 date: 2026-12-07T08:35:00+08:00
 summary: "弹个窗只是最表层。顺着 AgentScope 的真实代码，看权限确认的四道门：为什么整批暂停、先存盘再发提示、只认当前挂着的调用，以及这套机制的真实缺陷。"
 tags: ["Agent", "AgentScope", "权限确认", "源码分析"]
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/OR0GcRu9cUrJSQiKgmkMkQ"
 cover: /images/blog/tool-permission-confirmation/cover.png
 titleEn: "A Tool Call's Security Check: Why Permission Confirmation Is More Than a Popup"
 summaryEn: "A confirmation dialog is only the surface. Following AgentScope's code through four gates: why a batch pauses as a whole, why state is saved before the prompt is emitted, why only the call currently waiting is accepted, and where the mechanism still falls short."
