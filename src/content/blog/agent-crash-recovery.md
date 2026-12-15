@@ -3,7 +3,7 @@ title: "快照救不了外部副作用：Agent 崩溃恢复为什么需要“意
 date: 2026-12-14T20:51:00+08:00
 summary: "一个带副作用的工具调用，只做状态快照救不回来。顺着 agentscope-java 的 journal 层，看意图与完成两段记录怎么补齐崩溃窗口，以及幂等键的真实边界。"
 tags: ["Agent", "AgentScope", "崩溃恢复", "源码"]
-wechatUrl: ""
+wechatUrl: "https://mp.weixin.qq.com/s/9FvvqCT1RgFphGP2p8CVLQ"
 cover: /images/blog/agent-crash-recovery/cover.png
 titleEn: "Why a Snapshot Cannot Save External Side Effects"
 summaryEn: "A tool call with side effects cannot be recovered from a state snapshot alone. Following agentscope-java's journal layer: how intent and completion records close the crash window, and where idempotency keys actually stop helping."
